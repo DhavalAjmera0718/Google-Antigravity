@@ -1,0 +1,108 @@
+<div class="container">
+    <!-- Toast Notification -->
+    <div *ngIf="showToast" class="toast" [ngClass]="toastType">
+        {{ toastMessage }}
+    </div>
+
+    <!-- Header -->
+    <header class="page-header">
+        <div class="header-content">
+            <div>
+                <h1>User Management</h1>
+                <p>Manage system users and permissions</p>
+            </div>
+            <button (click)="addUser()" class="btn btn-primary">
+                <span class="material-icons">add</span>
+                Add User
+            </button>
+        </div>
+    </header>
+
+    <!-- Statistics -->
+    <div class="stats-grid">
+        <div class="stat-card blue">
+            <div class="stat-icon">
+                <span class="material-icons">people</span>
+            </div>
+            <div class="stat-info">
+                <h3>Total Users</h3>
+                <p>{{ totalUsers }}</p>
+            </div>
+        </div>
+
+        <div class="stat-card green">
+            <div class="stat-icon">
+                <span class="material-icons">check_circle</span>
+            </div>
+            <div class="stat-info">
+                <h3>Active Users</h3>
+                <p>{{ activeUsers }}</p>
+            </div>
+        </div>
+
+        <div class="stat-card purple">
+            <div class="stat-icon">
+                <span class="material-icons">admin_panel_settings</span>
+            </div>
+            <div class="stat-info">
+                <h3>Administrators</h3>
+                <p>{{ adminCount }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="card">
+        <div class="table-container">
+            <div *ngIf="loading" class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading users...</p>
+            </div>
+
+            <table *ngIf="!loading && users.length > 0" class="data-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Created</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let user of users">
+                        <td>
+                            <div class="user-cell">
+                                <div class="avatar">{{ getInitials(user.name) }}</div>
+                                <div class="user-info">
+                                    <span class="name">{{ user.name }}</span>
+                                    <span class="id">ID: {{ user.id }}</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            <span class="badge" [ngClass]="getRoleBadgeClass(user.role)">
+                                {{ user.role }}
+                            </span>
+                        </td>
+                        <td>{{ user.createdAt | date:'mediumDate' }}</td>
+                        <td class="text-right">
+                            <div class="actions">
+                                <button (click)="editUser(user.id!)" class="btn-text primary">Edit</button>
+                                <button (click)="deleteUser(user.id!)" class="btn-text danger">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div *ngIf="!loading && users.length === 0" class="empty-state">
+                <span class="material-icons">inbox</span>
+                <h3>No users found</h3>
+                <p>Get started by creating a new user.</p>
+                <button (click)="addUser()" class="btn btn-primary">Add User</button>
+            </div>
+        </div>
+    </div>
+</div>

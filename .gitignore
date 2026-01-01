@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+target/
+
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Build
+dist/
+build/
+out/
+.angular/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+
+# H2 Database
+*.db
+*.mv.db
+*.trace.db
